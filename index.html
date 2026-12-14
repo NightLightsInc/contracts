@@ -92,10 +92,16 @@ $('f').onsubmit=e=>{
   copy='<!doctype html><meta charset="utf-8"><title>Signed agreement</title>'+$('contract').innerHTML+
     '<hr><p>Artist: '+esc($('n').value)+'<br>Stage name: '+esc($('s').value)+'<br>Email: '+esc($('e').value||'Not provided')+
     '<br>Signed: '+esc(when)+'</p><img alt="Signature" src="'+pad.toDataURL()+'">';
-  const dt=new DataTransfer();
-  dt.items.add(new File([copy],'signed-agreement.html',{type:'text/html'}));
-  $('file').files=dt.files;
-  $('f').submit();
+  try{
+    const dt=new DataTransfer();
+    dt.items.add(new File([copy],'signed-agreement.html',{type:'text/html'}));
+    $('file').files=dt.files;
+    $('f').submit();
+  }catch(err){
+    $('dl').hidden=false;
+    $('msg').textContent='This browser could not send your contract. Download your copy and email it to slendertomb@gmail.com.';
+    return;
+  }
   $('dl').hidden=false;
   $('msg').textContent='Sending in a new tab. Check that it shows a success message, and download your copy here.';
 };
