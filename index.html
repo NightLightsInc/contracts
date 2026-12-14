@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightLights Inc. Artist Agreement</title>
+<style>
+body{margin:0;background:#141a33;color:#1c2036;font:17px/1.65 Georgia,serif}
+main{max-width:720px;margin:0 auto;padding:24px 14px}
+header{color:#f4f1ff;text-align:center;padding:16px 0}
+header h1{margin:0;font-size:2rem;text-shadow:0 0 18px #9d8cff}
+.paper{background:#fff;padding:28px 22px;border-radius:4px;margin-bottom:20px}
+h2{font-size:1.05rem;margin:26px 0 6px}
+label{display:block;margin:14px 0 4px;font-weight:bold}
+input[type=text],input[type=email]{box-sizing:border-box;width:100%;padding:10px;font:inherit;border:1px solid #777}
+canvas{width:100%;height:160px;border:1px dashed #555;touch-action:none}
+button{font:inherit;padding:10px 18px;border:0;border-radius:4px;background:#4b3bbd;color:#fff;cursor:pointer}
+button.plain{background:#ddd;color:#222}
+#msg{font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<header><h1>NightLights Inc.</h1>Artist Roster &amp; Distribution Agreement</header>
+
+<article class="paper" id="contract">
+<p><b>NIGHTLIGHTS INC. – ARTIST ROSTER &amp; DISTRIBUTION AGREEMENT</b><br>Company: NightLights Inc. (slendertomb@gmail.com)</p>
+<h2>1. MISSION &amp; PURPOSE</h2>
+<p>NightLights Inc. operates as an artist-first collective dedicated to maximizing each artist's potential in every aspect of their music career. This Agreement establishes the terms of your onboarding and the distribution of your musical works.</p>
+<h2>2. LEADERSHIP &amp; TEAM STRUCTURE</h2>
+<p>The collective is governed by the following core management team:<br>WayØut!: Chief Executive Officer (CEO) and Owner<br>GrimGallery: Owner and Art</p>
+<h2>3. PROJECT PROCESS &amp; DELIVERY</h2>
+<p>Submission Workflow: The release program is structured around post-production support. The Artist shall submit completed tracks directly to WayØut! for review and scheduling.</p>
+<p>Release Schedule: Selected tracks will be pushed through the NightLights Inc. system and released according to the company's designated schedule.</p>
+<p>Activity Requirement: The Artist must release at least one (1) song every six (6) months, calculated from the date of the most recent release. Failure to meet this quota will trigger a review by the NightLights Inc. jury, which may result in contract termination.</p>
+<h2>4. TEAM COMMUNICATION &amp; RESPONSIBILITIES</h2>
+<p>The Artist is strictly required to monitor official company communication channels. This includes regularly checking:<br>The NightLights Inc. YouTube channel.<br>The designated "Announcements" channel within the official Discord server.</p>
+<h2>5. PROMOTION, MEDIA, &amp; LICENSING RIGHTS</h2>
+<p>Platform Access: Upon execution, the Artist is granted permission to post and distribute content via NightLights Inc. platforms and participate in company-sponsored programs.</p>
+<p>Promotional License: The Artist grants NightLights Inc. a perpetual, worldwide royalty-free license to use all tracks released under this Agreement for any company promotional purposes.</p>
+<p>Name &amp; Likeness: NightLights Inc. is authorized to use the Artist's stage name, likeness, and audio assets to drive streams, build supporter engagement, and secure institutional Investors.</p>
+<h2>6. CONTENT PERMANENCY &amp; TERMINATION</h2>
+<p>Content Removal: Music released under this collective may not be removed from digital platforms by the Artist unless expressly approved by the Board of Directors. Content tied to major corporate or promotional deals is strictly ineligible for removal.</p>
+<p>Contract Termination: This Agreement may be terminated at any time by either party. Upon termination, all distributed music must remain live on all streaming and retail platforms unless independently removed by NightLights Inc. management.</p>
+<h2>7. LIABILITY &amp; FINANCIAL DISCLAIMERS</h2>
+<p>Legal Liability: NightLights Inc. assumes zero legal or financial responsibility for any unlawful actions committed by the Artist outside the scope of the company.</p>
+<p>Financial Status: The company is not responsible for the Artist’s personal financial status, earnings baseline, or external liabilities.</p>
+<h2>8. OFFER EXPIRATION</h2>
+<p>This offer of onboarding and affiliation is valid for five days (5) from receipt. It shall automatically expire if not signed and returned within 5 days at 5:00 AM PST. We are thrilled to welcome you to the team! By signing below, both parties agree to the terms outlined above.</p>
+<h2>Confidentiality Clause</h2>
+<p>Confidentiality. Both parties agree to keep the terms, conditions, and existence of this Agreement strictly confidential. Neither party shall disclose any proprietary or non-public information received from the other party to any third party without prior written consent. This restriction does not apply to disclosures required by law, regulation, or court order. The disclosing party must provide prompt notice of any such legal requirement to the other party. This obligation of confidentiality shall survive the termination or expiration of this Agreement.</p>
+<p>By signing below, the parties acknowledge that they have read, understood, and agree to be bound by all the terms and conditions of this Agreement.</p>
+</article>
+
+<form class="paper" id="f" method="POST" enctype="multipart/form-data" target="_blank" action="https://formsubmit.co/slendertomb@gmail.com">
+<input type="hidden" name="_subject" value="Signed NightLights artist agreement">
+<input type="hidden" name="_captcha" value="false">
+<input type="text" name="_honey" style="display:none">
+<input type="hidden" name="signed_at" id="when">
+<input type="hidden" name="agreement_text" id="text">
+<input type="file" name="attachment" id="file" hidden>
+<label for="n">Artist legal name</label><input type="text" id="n" name="artist_name" required>
+<label for="s">Stage name</label><input type="text" id="s" name="stage_name" required>
+<label for="e">Your email (optional)</label><input type="email" id="e" name="email">
+<label id="sl" for="typed">Draw your signature</label><input type="text" id="typed" placeholder="Type your name to sign" hidden style="margin-bottom:8px"><canvas id="pad" width="640" height="160"></canvas>
+<button type="button" class="plain" id="clear">Clear signature</button>
+<label><input type="checkbox" name="agreed" value="Yes" required> I have read the agreement, I agree to it, and the signature above is mine.</label>
+<p><button>Sign and send</button> <button type="button" class="plain" id="dl" hidden>Download my copy</button></p>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<script>
+const $=id=>document.getElementById(id), pad=$('pad'), c=pad.getContext('2d');
+let drawing=false, signed=false, copy='';
+c.lineWidth=2.5; c.lineCap='round';
+const pos=e=>{const r=pad.getBoundingClientRect();return [(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]};
+const typed=$('typed');
+if(matchMedia('(pointer: fine)').matches){typed.hidden=false;$('sl').textContent='Type your name or draw your signature'}
+typed.oninput=()=>{c.clearRect(0,0,pad.width,pad.height);const t=typed.value.trim();c.font='italic 56px "Segoe Script","Snell Roundhand",cursive';c.textBaseline='middle';c.fillText(t,20,80,600);signed=!!t};
+typed.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+pad.onpointerdown=e=>{if(typed.value){typed.value='';c.clearRect(0,0,pad.width,pad.height);signed=false}drawing=true;pad.setPointerCapture(e.pointerId);c.beginPath();c.moveTo(...pos(e))};
+pad.onpointermove=e=>{if(drawing){c.lineTo(...pos(e));c.stroke();signed=true}};
+pad.onpointerup=pad.onpointercancel=()=>drawing=false;
+$('clear').onclick=()=>{typed.value='';c.clearRect(0,0,pad.width,pad.height);signed=false};
+const esc=t=>t.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  if(!signed){$('msg').textContent='Add your signature before sending.';return}
+  const when=new Date().toString();
+  $('when').value=when;
+  $('text').value=$('contract').innerText;
+  copy='<!doctype html><meta charset="utf-8"><title>Signed agreement</title>'+$('contract').innerHTML+
+    '<hr><p>Artist: '+esc($('n').value)+'<br>Stage name: '+esc($('s').value)+'<br>Email: '+esc($('e').value||'Not provided')+
+    '<br>Signed: '+esc(when)+'</p><img alt="Signature" src="'+pad.toDataURL()+'">';
+  const dt=new DataTransfer();
+  dt.items.add(new File([copy],'signed-agreement.html',{type:'text/html'}));
+  $('file').files=dt.files;
+  $('f').submit();
+  $('dl').hidden=false;
+  $('msg').textContent='Sending in a new tab. Check that it shows a success message, and download your copy here.';
+};
+$('dl').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([copy],{type:'text/html'}));
+  a.download='signed-agreement.html';a.click();
+};
+</script>
+</body>
+</html>
